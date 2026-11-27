@@ -13,7 +13,7 @@ import { usersRouter } from './routes/users.js'
 export const app = express()
 app.disable('x-powered-by')
 app.use(helmet())
-const allowedOrigins = new Set([env.FRONTEND_URL])
+const allowedOrigins = new Set([env.FRONTEND_URL, 'https://quiz-topaz-rho-61.vercel.app'])
 if (env.NODE_ENV !== 'production') {
   const configuredOrigin = new URL(env.FRONTEND_URL)
   if (configuredOrigin.hostname === 'localhost') {

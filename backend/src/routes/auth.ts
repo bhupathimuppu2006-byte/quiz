@@ -16,10 +16,11 @@ const authLimiter = rateLimit({
   legacyHeaders: false,
   message: { message: 'Too many authentication attempts. Try again later.' },
 })
+const sameSite: 'none' | 'lax' = env.NODE_ENV === 'production' ? 'none' : 'lax'
 const cookieOptions = {
   httpOnly: true,
   secure: env.NODE_ENV === 'production',
-  sameSite: 'lax' as const,
+  sameSite,
   path: '/',
   maxAge: 7 * 24 * 60 * 60 * 1000,
 }
@@ -74,7 +75,7 @@ authRouter.post('/logout', (_req, res) => {
   res.clearCookie('mindsprint_token', {
     httpOnly: true,
     secure: env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    sameSite,
     path: '/',
   })
   res.status(204).end()

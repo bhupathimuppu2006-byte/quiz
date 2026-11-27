@@ -64,6 +64,8 @@ The seed command is safe to run again: it updates the category/difficulty quiz r
 
 Authentication cookies are HTTP-only and use `Secure` in production. Set `NODE_ENV=production` behind HTTPS before deployment. In production, `FRONTEND_URL` must exactly match the deployed frontend origin.
 
+The current deployment uses the Vercel frontend at `https://quiz-topaz-rho-61.vercel.app` and the Render API at `https://quiz-2jsa.onrender.com/api`. The production Vite build reads `VITE_API_URL` from `frontend/.env.production`. On Render, set `NODE_ENV=production`, `FRONTEND_URL=https://quiz-topaz-rho-61.vercel.app`, `MONGODB_URI`, and a strong `JWT_SECRET`. Production session cookies use `SameSite=None; Secure` because the frontend and API are on different hosts.
+
 ## Security note
 
 Never put MongoDB credentials, JWT secrets, or real `.env` files in source control or screenshots. If a database URI or password is shared accidentally, rotate the Atlas database password before using the cluster again.

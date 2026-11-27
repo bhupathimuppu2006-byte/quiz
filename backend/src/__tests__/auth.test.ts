@@ -106,4 +106,14 @@ describe('authentication API', () => {
     expect(response.headers['access-control-allow-origin']).toBe('http://127.0.0.1:5173')
     expect(response.headers['access-control-allow-credentials']).toBe('true')
   })
+
+  it('allows the deployed Vercel frontend to make credentialed requests', async () => {
+    const response = await request(app)
+      .options('/api/auth/register')
+      .set('Origin', 'https://quiz-topaz-rho-61.vercel.app')
+      .set('Access-Control-Request-Method', 'POST')
+
+    expect(response.headers['access-control-allow-origin']).toBe('https://quiz-topaz-rho-61.vercel.app')
+    expect(response.headers['access-control-allow-credentials']).toBe('true')
+  })
 })
